@@ -117,7 +117,7 @@ def run_functions():
 
 def main():
     while True:
-        print("\n=== МЕНЮ ===")
+        print("\n--- МЕНЮ ---")
         print("1. Ввод размера массива")
         print("2. Создание массива")
         print("3. Просмотр массива")
