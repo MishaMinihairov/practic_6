@@ -53,7 +53,10 @@ def create_array():
 
 
 def show_array():
-    pass
+    if array is None:
+        print("Массив не создан.")
+        return
+    print(array)
 
 
 def run_functions():
