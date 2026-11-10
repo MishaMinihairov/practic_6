@@ -1,12 +1,23 @@
 import numpy as np
 
-array = None
-rows = 0
-cols = 0
+def input_number(prompt, kind=int):
+    while True:
+        try:
+            return kind(input(prompt).replace(",", "."))
+        except ValueError:
+            print("Ошибка: введите число.")
 
 
 def set_size():
-    pass
+    global rows, cols, array
+    rows = 0
+    cols = 0
+    while rows < 1:
+        rows = input_number("Количество элементов по высоте (строк): ")
+    while cols < 1:
+        cols = input_number("Количество элементов по ширине (столбцов): ")
+    array = None
+    print(f"Размер установлен: {rows} x {cols}")
 
 
 def create_array():
