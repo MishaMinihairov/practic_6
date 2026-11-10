@@ -59,8 +59,35 @@ def show_array():
     print(array)
 
 
+def func_a(a):
+    """Задание 14: деление на наибольший по модулю элемент."""
+    m = a.flat[np.abs(a).argmax()]
+    if m == 0:
+        return "Все элементы равны нулю, деление невозможно."
+    return a / m
+
+
+FUNCS = {
+    "а": ("Деление всех элементов на наибольший по модулю", func_a),
+}
+
+
 def run_functions():
-    pass
+    if array is None:
+        print("Массив не создан.")
+        return
+    while True:
+        print()
+        for key, (title, _) in FUNCS.items():
+            print(f"{key}) {title}")
+        print("е) Назад")
+        c = input("Выбор: ").strip().lower()
+        if c == "е":
+            return
+        if c in FUNCS:
+            print(FUNCS[c][1](array))
+        else:
+            print("Неверный пункт.")
 
 
 def main():
