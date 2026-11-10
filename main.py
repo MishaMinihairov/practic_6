@@ -20,8 +20,36 @@ def set_size():
     print(f"Размер установлен: {rows} x {cols}")
 
 
+def create_manual():
+    global array
+    array = np.zeros((rows, cols))
+    for i in range(rows):
+        for j in range(cols):
+            array[i, j] = input_number(f"Элемент [{i}][{j}]: ", float)
+    print("Массив создан.")
+
+
+def create_auto():
+    global array
+    array = np.random.randint(0, 101, size=(rows, cols)).astype(float)
+    print("Массив создан.")
+
+
 def create_array():
-    pass
+    if rows == 0:
+        print("Сначала задайте размер (пункт 1).")
+        return
+    while True:
+        print("\n1. Вручную\n2. Автоматически\n3. Назад")
+        c = input("Выбор: ")
+        if c == "1":
+            create_manual()
+        elif c == "2":
+            create_auto()
+        elif c == "3":
+            return
+        else:
+            print("Неверный пункт.")
 
 
 def show_array():
