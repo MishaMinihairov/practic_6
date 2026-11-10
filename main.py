@@ -132,6 +132,10 @@ def main():
             show_array()
         elif c == "4":
             run_functions()
+        elif c == "5":
+            print("Выход.")
+            break
+
         else:
             print("Неверный пункт.")
 
