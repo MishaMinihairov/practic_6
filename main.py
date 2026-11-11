@@ -7,52 +7,54 @@ def input_number(prompt, kind=int):
         except ValueError:
             print("Ошибка: введите число.")
 
-
 def set_size():
-    global rows, cols, array
+    # global rows, cols, arrayy
     rows = 0
     cols = 0
+    array = None
     while rows < 1:
         rows = input_number("Количество элементов по высоте (строк): ")
     while cols < 1:
         cols = input_number("Количество элементов по ширине (столбцов): ")
-    array = None
     print(f"Размер установлен: {rows} x {cols}")
+    return rows, cols
 
 
-def create_manual():
-    global array
+def create_manual(rows, cols):
+    # global array
     array = np.zeros((rows, cols))
     for i in range(rows):
         for j in range(cols):
             array[i, j] = input_number(f"Элемент [{i}][{j}]: ", float)
     print("Массив создан.")
+    return array
 
 
-def create_auto():
-    global array
+def create_auto(rows, cols):
+    # global array
     array = np.random.randint(0, 101, size=(rows, cols)).astype(float)
     print("Массив создан.")
+    return array
 
 
-def create_array():
+def create_array(rows, cols):
     if rows == 0:
         print("Сначала задайте размер (пункт 1).")
-        return
+        return None
     while True:
         print("\n1. Вручную\n2. Автоматически\n3. Назад")
         c = input("Выбор: ")
         if c == "1":
-            create_manual()
+           return create_manual(rows, cols)
         elif c == "2":
-            create_auto()
+           return create_auto(rows, cols)
         elif c == "3":
-            return
+           return None
         else:
             print("Неверный пункт.")
 
 
-def show_array():
+def show_array(array):
     if array is None:
         print("Массив не создан.")
         return
@@ -97,7 +99,7 @@ FUNCS = {
 }
 
 
-def run_functions():
+def run_functions(array):
     if array is None:
         print("Массив не создан.")
         return
@@ -116,6 +118,10 @@ def run_functions():
 
 
 def main():
+    rows = 0
+    cols = 0
+    array = None
+
     while True:
         print("\n=== ГЛАВНОЕ МЕНЮ ===")
         print("1. Ввод размера массива")
@@ -125,13 +131,15 @@ def main():
         print("5. Выход")
         c = input("Выбор: ")
         if c == "1":
-            set_size()
+            rows, cols = set_size()
         elif c == "2":
-            create_array()
+            new_array = create_array(rows, cols)
+            if new_array is not None:
+                array = new_array
         elif c == "3":
-            show_array()
+            show_array(array)
         elif c == "4":
-            run_functions()
+            run_functions(array)
         elif c == "5":
             print("Выход.")
             break
