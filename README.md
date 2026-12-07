@@ -19,7 +19,8 @@
    git clone https://github.com/MishaMinihairov/practic_6.git
 
 2. Перейдите в папку с проектом:
-   ```cd practic_6
+   ```bash
+   cd practic_6
 
 3. Запустите программу:
    ```bash
